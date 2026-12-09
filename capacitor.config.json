@@ -1,0 +1,11 @@
+{
+  "appId": "app.timecontrol.personal",
+  "appName": "TIME CONTROL",
+  "webDir": "dist",
+  "backgroundColor": "#080B12",
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#147DFF"
+    }
+  }
+}

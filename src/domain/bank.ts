@@ -230,10 +230,9 @@ export function computeMonthLive(month: MonthKey, ctx: LedgerContext, previousBa
     if (d.flag === 'before_start' || d.flag === 'future') continue;
     const ws = weekStart(d.date);
     const w = weekMap.get(ws) ?? { weekStart: ws, worked: 0, expected: 0, balance: 0 };
-    if (d.counted) {
-      w.worked += d.worked;
-      w.expected += d.info.expected;
-    }
+    if (d.counted) w.worked += d.worked;
+    w.expected += d.info.expected; // previsto inclui dias úteis ainda sem registro
+
     w.balance += d.credit - d.debit - d.compensation;
     weekMap.set(ws, w);
   }
@@ -295,7 +294,8 @@ export function computeMonth(month: MonthKey, ctx: LedgerContext): MonthResult {
   if (isClosed(closing)) {
     return { ...live, summary: closing.summary, closing, isClosed: true };
   }
-  return { ...live, closing: closing && !closing.deleted ? closing : null };
+  const open = closing as MonthClosing | undefined;
+  return { ...live, closing: open && !open.deleted ? open : null };
 }
 
 /** Saldo atual do banco (até hoje). */

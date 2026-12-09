@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Identidade visual TIME CONTROL — executiva, minimalista, sem gradientes. */
+@theme {
+  --color-ink: #080b12;        /* preto principal */
+  --color-panel: #111827;      /* cinza escuro */
+  --color-panel-2: #172033;
+  --color-line: #1f2a3d;
+  --color-brand: #147dff;      /* azul principal */
+  --color-brand-light: #48a0ff;/* azul claro */
+  --color-pos: #22c55e;        /* saldo positivo */
+  --color-neg: #ef4444;        /* saldo negativo */
+  --color-muted: #8b95a7;      /* informações neutras */
+  --color-warn: #f59e0b;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { overflow-x: clip; }
+  body {
+    @apply bg-ink text-slate-100 antialiased;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, select, textarea { color-scheme: dark; }
+}
+
+@utility card { @apply rounded-2xl border border-line bg-panel p-4; }
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 active:scale-[0.98];
+}
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-brand-light; }
+@utility btn-ghost { @apply btn border border-line bg-panel-2 text-slate-200 hover:border-brand/60; }
+@utility btn-danger { @apply btn border border-neg/40 bg-neg/10 text-neg hover:bg-neg/20; }
+@utility input {
+  @apply w-full rounded-xl border border-line bg-ink px-3 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-brand;
+}
+@utility label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted; }
+@utility tbl {
+  @apply w-full text-left text-sm;
+  & th { @apply whitespace-nowrap border-b border-line px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted; }
+  & td { @apply whitespace-nowrap border-b border-line/60 px-3 py-2; }
+}
+@utility num { font-variant-numeric: tabular-nums; }
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+
+.recharts-cartesian-grid line { stroke: #1f2a3d; }
+.recharts-text { fill: #8b95a7; font-size: 11px; }
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #111827 !important; border: 1px solid #1f2a3d !important; border-radius: 12px;
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+}

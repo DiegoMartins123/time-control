@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+coverage
+.env
+.env.local
+android/app/build
+android/.gradle
+*.log
+.DS_Store
